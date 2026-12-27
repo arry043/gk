@@ -105,6 +105,26 @@ Running `gk check examples/unsafe_ci_demo.gk` exits with code `1` and reports:
 - `error [MISSING_CAP]`: missing `cap net` for `http_get()`
 - `warning [UNUSED_CAP]`: `cap fs` declared but never used
 
+## pre-commit hook
+
+`gk` ships a [pre-commit](https://pre-commit.com) hook that runs `gk check` on
+staged `.gk` files, so a `TAINTED_SINK` or `MISSING_CAP` error fails the commit
+before the script ever runs. Add it to your `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/kukrejaagirish/gk
+    rev: v0.2.0  # bump as new releases are cut
+    hooks:
+      - id: gk-check
+```
+
+The hook definition (`.pre-commit-hooks.yaml`) was added after the `v0.2.0`
+tag, so until the next release, point `rev` at a commit that contains that
+file. pre-commit builds the hook in its own Python environment, which must
+provide Python 3.10 or newer, as `gk` requires. Every staged `.gk` file is
+checked, and the hook exits non-zero if any of them has errors.
+
 ## Layout
 
 ```text

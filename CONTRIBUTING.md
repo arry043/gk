@@ -35,6 +35,8 @@ python3 -m gk.cli run examples/hello.gk
 python3 -m gk.cli check examples/hello.gk
 ```
 
+The repo also ships a `gk-check` pre-commit hook (`.pre-commit-hooks.yaml`); see the README for how to consume it.
+
 ## Running the tests
 
 ```bash
